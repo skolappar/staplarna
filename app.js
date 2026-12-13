@@ -278,15 +278,11 @@ function drawBar(x, y, r, b, alpha) {
     ctx.fillStyle = COL.blaD; ctx.fill();
     el(x, y - r * 0.86, r * 0.14, r * 0.14, '#e7eefc');
   } else {
-    ctx.strokeStyle = '#4c7a3c'; ctx.lineWidth = Math.max(1.4, r * 0.10); ctx.lineCap = 'round';
-    for (let k = 0; k < 5; k++) {
-      const a = -Math.PI / 2 + (k - 2) * 0.42;
-      ctx.beginPath();
-      ctx.moveTo(x, y - r * 0.86);
-      ctx.lineTo(x + Math.cos(a) * r * 0.46, y - r * 0.86 + Math.sin(a) * r * 0.34);
-      ctx.stroke();
-    }
-    el(x, y - r * 0.9, r * 0.12, r * 0.12, '#7aa35c');
+    /* ett rött bär (lingon/vinbär) med en kort stjälk – inte gröna blad, som gjorde det till en tomat */
+    ctx.strokeStyle = '#6b4a2b'; ctx.lineWidth = Math.max(1.4, r * 0.09); ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x, y - r * 0.92); ctx.quadraticCurveTo(x + r * 0.06, y - r * 1.15, x + r * 0.2, y - r * 1.28); ctx.stroke();
+    starPath(x, y - r * 0.84, r * 0.26);
+    ctx.fillStyle = COL.rodD; ctx.fill();
   }
   ctx.restore();
 }
